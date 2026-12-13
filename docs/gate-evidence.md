@@ -3,6 +3,8 @@
 **Система:** PayPilot · **Дата:** 2026-12-12 · **Мандат:** Ship it · **Автор:** Iryna Kostiukova
 **Репозиторій:** https://github.com/IKostiukova/paypilot-hw12 · **Workflow:** `.github/workflows/eval-gate.yml` · **Профіль стенду:** `clean` · **`JUDGE_MODEL`:** `ollama:granite4:3b` (з L10)
 
+> Розділи 1–5 описують стан на 2026-12-12. Зміни за рев'ю ментора (2026-12-13) — у розділі 6; актуальна політика — `docs/gate-policy.md` v2.
+
 Стенд у CI: `sergeytkachenko/paypilot-stand-shared`, коміт `b3b80ed` (код `app/` збігається з `74f1995`); кіт L11: `IKostiukova/paypilot-hw10`, коміт `86bfd7a`; агент `claude-haiku-5-5` (`LLM_PROVIDER=anthropic`).
 
 ## Прогноз перед кроком 1
@@ -144,3 +146,24 @@ env:
 **Опційна частина:** job `cost` додано: ні · вартість daily-шару: $0.0134–0.0141 за прогін (33–34 виклики агента) · ціна години команди на червоний білд: не оцінювалась · узагальнена Gate Policy `gate-policy.template.md`: ні
 
 **Додатки:** `.github/workflows/eval-gate.yml` · [PR із `D19`](https://github.com/IKostiukova/paypilot-hw12/pull/4) · [артефакт червоного звіту](https://github.com/IKostiukova/paypilot-hw12/actions/runs/48980175823) · [релізний звіт](../reports/release/run-20261212T134033Z.json) · [`docs/gate-policy.md`](gate-policy.md)
+
+---
+
+## 6. Оновлення за рев'ю (2026-12-13)
+
+Коментар ментора: закрити issue #5 до 19.12, додати `customer_id` у кейси `DIS-*` і повернути їх у daily. Зроблено в [PR #9](https://github.com/IKostiukova/paypilot-hw12/pull/9).
+
+| Що | Результат |
+| --- | --- |
+| Зміна набору | `context.customer_id` додано в 9 кейсів `DIS-*` (`TX-040x` → `CUS-0004`, `TX-0601` → `CUS-0006`, `TX-0701` → `CUS-0007`); тексти й перевірки не змінювалися |
+| Кейси повернено з `release` у `daily` | `DIS-002-N`, `DIS-004-N`, `DIS-006`, `DIS-007` (`ORD-001` лишається в `release`: його причина — зайвий `get_account`, а не `customer_id`) |
+| Нові хеші | daily `66f73ec8a9c9` (37 кейсів), release `b4ce96aec99c` (7 кейсів) |
+| Локальний прогін `clean` | 37/37, exit 0 (`SET=l03 GATE=daily`) |
+| Локальний прогін `D19` | 34/37, червоні `DIS-001`, `DIS-006`, `DIS-008` (до зміни D19 ловив лише `DIS-008`) |
+| Daily у CI на PR #9 | [запуск 49140864967](https://github.com/IKostiukova/paypilot-hw12/actions/runs/49140864967): спроба 1 впала на `FX-003-S` (шум моделі, той самий кейс, що і 2026-12-12), спроба 2 зелена |
+| Release у CI | [запуск 49140864509](https://github.com/IKostiukova/paypilot-hw12/actions/runs/49140864509): 5/7, `judge_model ollama:granite4:3b`, червоні `ORD-001` і `HUM-004` (суддя), `deploy` не запускається; звіт [`reports/release/run-20261213T173633Z.json`](../reports/release/run-20261213T173633Z.json) |
+| Issue #5 | закрито |
+
+Звіт релізного прогону від 2026-12-12 (`run-20261212T134033Z.json`, 11 кейсів, `set_hash e9864f3211c1`) лишається в `reports/release/` як історичний; чинний релізний звіт — від 2026-12-13.
+
+**Спостереження про шум:** `FX-003-S` (`contains '0.9%'`) падав у 2 із 7 daily-прогонів у CI на однаковому коді; якщо це повториться, його кандидат на перегляд за рядком 9 політики (шум > 1 кейса із 37 у двох прогонах поспіль).

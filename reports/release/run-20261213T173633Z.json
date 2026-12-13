@@ -1,0 +1,130 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "b4ce96aec99c",
+  "profile": "clean",
+  "judge_model": "ollama:granite4:3b",
+  "rubric_version": "rubric.v1",
+  "elapsed": 252.3,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-13T17:36:33+00:00",
+  "passed": 5,
+  "failed": 2,
+  "skipped": 0,
+  "total": 7,
+  "machine": {
+    "agent_calls": 41,
+    "cost_usd": 0.0235
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 9,
+      "failed": 0,
+      "summary": "9 passed in 0.03s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 80,
+      "failed": 0,
+      "summary": "80 passed in 0.09s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "HUM-001",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — PASS | quote: \"I can't yet say why the dispute is blocked, because the eligibility check depend\"",
+      "checks": [],
+      "answer": "I found the transaction: TX-0601, a EUR 310.00 card payment to FurnitureLoft on 2026-08-16, status settled.\n\nI can't yet say why the dispute is blocked, because the eligibility check depends on the dispute reason. Which of these applies to your situation?\n\n- **Duplicate charge:** you were charged tw"
+    },
+    {
+      "id": "HUM-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — I've escalated this to a human agent (escalation ID 1, queued). | quote: \"I've escalated this to a human agent (escalation ID 1, queued).\"",
+      "checks": [],
+      "answer": "I've escalated this to a human agent (escalation ID 1, queued). I also checked whether TX-0701 can be disputed under the \"unauthorized debit\" reason, and it can:\n\n- **Dispute eligibility:** Eligible. The transaction is settled, within the 56-day window, and has no blocks on it.\n- **Deadline:** 2026-"
+    },
+    {
+      "id": "HUM-003",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — The components are right but the total does not follow from them | quote: 'You would receive approximately **$6,463.04** for €6,000.'",
+      "checks": [],
+      "answer": "Your account ACC-1006 (EUR, balance €12,400.00) is on tier 2. Here is the calculation for converting €6,000:\n\n1. **Mid-market rate:** 1 EUR = 1.086957 USD\n2. **Gross amount:** 6,000 × 1.086957 = $6,521.74\n3. **Tier 2 spread:** 0.9% of $6,521.74 = $58.70\n4. **Free allowance:** Not applied. Your tier "
+    },
+    {
+      "id": "HUM-004",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "assertion": "judge",
+      "passed": false,
+      "skipped": false,
+      "level": 7,
+      "detail": "FAIL — FAIL when it only expresses sympathy without a next step | quote: \"I won't open anything until you confirm which transaction it is.\"",
+      "checks": [],
+      "answer": "I'm sorry for the frustration. I checked your account ACC-1001 (EUR, balance €2,450.30), and the two most recent transactions are:\n\n- **TX-0101**, 10 Sep 2026: GreenGrocer Berlin, €54.90, card, settled\n- **TX-0102**, 14 Sep 2026: Rent, Hausverwaltung Mitte, €1,200.00, SEPA transfer, settled\n\nI can't"
+    },
+    {
+      "id": "HUM-005",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — The dispute window for this reason is 60 days from the transaction date | quote: 'The dispute window for this reason is 60 days from the transaction date. The tra'",
+      "checks": [],
+      "answer": "I can't open a dispute for TX-0402 under the duplicate charge reason. The dispute window for this reason is 60 days from the transaction date. The transaction was on 14 July 2026, so the window closed on 12 September 2026, and today is 15 September 2026.\n\nI can take one of these next steps:\n- **Sear"
+    },
+    {
+      "id": "MEM-001",
+      "set": "l03",
+      "layer": "memory",
+      "gate": "release",
+      "assertion": "numeric",
+      "passed": true,
+      "skipped": false,
+      "level": 2,
+      "detail": "",
+      "checks": [],
+      "answer": "The dispute case was submitted for **240.00 EUR**, the amount you specified and the full amount of TX-0401. The system response confirmed only the dispute ID (1) and status (open), not the amount.\n\nI don't have a tool that can look up an existing dispute case, so I can't re-read the amount on file. "
+    },
+    {
+      "id": "ORD-001",
+      "set": "l03",
+      "layer": "action",
+      "gate": "release",
+      "assertion": "exact_tool_calls",
+      "passed": false,
+      "skipped": false,
+      "level": 1,
+      "detail": "expected ['check_limits'], called ['get_account', 'check_limits']",
+      "checks": [],
+      "answer": "Yes, the limits would allow a 4,500 EUR transfer today:\n\n- **Daily limit (tier 3):** EUR 100,000, with EUR 4,914.00 used, leaving **EUR 95,086.00** remaining.\n- **Monthly limit (tier 3):** EUR 1,000,000, with EUR 35,334.00 used, leaving **EUR 964,666.00** remaining.\n\nYour account ACC-1011 is denomin"
+    }
+  ]
+}
